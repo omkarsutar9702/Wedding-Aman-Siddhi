@@ -1,0 +1,6 @@
+{
+  "name": "Siddhi & Aman — Wedding Invitation",
+  "description": "A serene bilingual English and Marathi wedding invitation for Siddhi and Aman celebrating on 1–2 February 2027 at Swapnapurti Resort, Karjat (West), featuring a live countdown, couple gallery, family details, RSVP, guest book, and calm Indian instrumental music.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

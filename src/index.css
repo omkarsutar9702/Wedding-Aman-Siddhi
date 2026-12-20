@@ -1,0 +1,309 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-ivory: var(--bg-canvas);
+  --color-ivory-soft: var(--bg-soft);
+  --color-parchment: var(--bg-parchment);
+  --color-hairline: var(--border-hairline);
+  --color-hairline-strong: var(--border-strong);
+
+  --color-ink: var(--text-ink);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-subtle: var(--text-subtle);
+
+  --color-maroon: var(--accent-maroon-bg);
+  --color-maroon-deep: var(--accent-maroon-hover);
+  --color-maroon-ink: var(--accent-maroon-text);
+  --color-maroon-soft: var(--accent-maroon-soft);
+  --color-on-maroon: var(--text-on-maroon);
+
+  --color-gold: var(--accent-gold);
+  --color-gold-soft: var(--accent-gold-soft);
+  --color-leaf: var(--accent-leaf);
+
+  --font-display: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-devanagari-display: "Noto Serif Devanagari", "Cormorant Garamond", serif;
+  --font-devanagari-body: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #fbf8f3;
+  --bg-soft: #f6f1e9;
+  --bg-parchment: #efe7dc;
+  --border-hairline: #e2d4c4;
+  --border-strong: #d3bfab;
+
+  --text-ink: #2a1e1b;
+  --text-muted: #5c4b47;
+  --text-subtle: #76625c;
+
+  --accent-maroon-bg: #7a1727;
+  --accent-maroon-hover: #5e101d;
+  --accent-maroon-text: #7a1727;
+  --accent-maroon-soft: #f3e6e8;
+  --text-on-maroon: #fbf8f3;
+
+  --accent-gold: #9a7432;
+  --accent-gold-soft: #efe6d5;
+  --accent-leaf: #2d5a43;
+
+  --wash-1: rgba(122, 23, 39, 0.035);
+  --wash-2: rgba(154, 116, 50, 0.045);
+  --wash-3: rgba(122, 23, 39, 0.03);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #161110;
+  --bg-soft: #1f1816;
+  --bg-parchment: #29201d;
+  --border-hairline: #3b2e2a;
+  --border-strong: #513f3a;
+
+  --text-ink: #f4ebe2;
+  --text-muted: #cfc0b4;
+  --text-subtle: #ab988b;
+
+  --accent-maroon-bg: #922335;
+  --accent-maroon-hover: #aa2c40;
+  --accent-maroon-text: #eaa3ad;
+  --accent-maroon-soft: #351c20;
+  --text-on-maroon: #fbf8f3;
+
+  --accent-gold: #d6b267;
+  --accent-gold-soft: #2e2618;
+  --accent-leaf: #84c9a2;
+
+  --wash-1: rgba(234, 163, 173, 0.06);
+  --wash-2: rgba(214, 178, 103, 0.06);
+  --wash-3: rgba(146, 35, 53, 0.07);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    font-family: var(--font-body);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-maroon-text);
+    outline-offset: 2px;
+  }
+}
+
+.lang-mr {
+  font-family: var(--font-devanagari-body);
+}
+
+.lang-mr .font-display-switch {
+  font-family: var(--font-devanagari-display);
+  letter-spacing: 0;
+}
+
+.font-display-switch {
+  font-family: var(--font-display);
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari-display);
+}
+
+/* Subtle paper / velvet texture wash honoring light and dark themes */
+.bg-stationery {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 12% 10%, var(--wash-1), transparent 36%),
+    radial-gradient(circle at 88% 18%, var(--wash-2), transparent 38%),
+    radial-gradient(circle at 50% 92%, var(--wash-3), transparent 44%);
+}
+
+/* Soft fade-in utility */
+@keyframes gentleFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-gentle-fade {
+  animation: gentleFade 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle swaying garland / petal drift animations (compositor-only) */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(28px, 48vh, 0) rotate(165deg);
+    opacity: 0.62;
+  }
+  88% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-18px, 108vh, 0) rotate(330deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Gentle breathing pulse on the royal wax seal */
+@keyframes sealBreath {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 24px -6px rgba(122, 23, 39, 0.42);
+  }
+  50% {
+    transform: scale(1.045);
+    box-shadow: 0 12px 30px -4px rgba(122, 23, 39, 0.55);
+  }
+}
+
+.animate-seal-breath {
+  animation: sealBreath 2.8s ease-in-out infinite;
+}
+
+/* Gentle celebratory burst petal for scratch card reveal */
+@keyframes burstPetal {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot));
+  }
+}
+
+.animate-burst-petal {
+  animation: burstPetal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3D perspective utilities for royal envelope opening */
+.envelope-scene {
+  perspective: 1400px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-flap-open {
+  transform: rotateX(178deg);
+}
+
+.envelope-letter {
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 260ms,
+    opacity 500ms ease 260ms;
+}
+
+.envelope-letter-risen {
+  transform: translateY(-48%);
+  opacity: 1;
+}
+
+/* Smooth portrait floating entrance */
+@keyframes portraitReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-portrait-reveal {
+  animation: portraitReveal 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-gentle-fade,
+  .animate-seal-breath,
+  .animate-portrait-reveal,
+  .animate-burst-petal {
+    animation: none;
+  }
+  .animate-petal {
+    display: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Refined minimal range slider for the calm music control */
+input[type="range"].audio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].audio-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+input[type="range"].audio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: var(--accent-maroon-text);
+  border: 2px solid var(--bg-canvas);
+}
+
+input[type="range"].audio-slider::-moz-range-track {
+  height: 2px;
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+input[type="range"].audio-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--accent-maroon-text);
+  border: 2px solid var(--bg-canvas);
+}
