@@ -4,24 +4,19 @@ import { CountdownSection } from './components/CountdownSection';
 import { EventsSection } from './components/EventsSection';
 import { FloatingMusicControl } from './components/FloatingMusicControl';
 import { FloatingPetals } from './components/FloatingPetals';
-import { GuestbookSection } from './components/GuestbookSection';
 import { HeroSection } from './components/HeroSection';
 import { InvitationEnvelope } from './components/InvitationEnvelope';
 import { LotusCrest } from './components/OrnamentMotifs';
-import { RsvpSection } from './components/RsvpSection';
 import { SaveDateSection } from './components/SaveDateSection';
 import { VenueSection } from './components/VenueSection';
 import { CONTENT, COUPLE_PORTRAIT_SRC } from './data/content';
-import type { GuestWish, Language, RsvpEntry, ThemeMode, ToastMessage } from './types';
+import type { Language, ThemeMode, ToastMessage } from './types';
 import {
+  downloadWeddingCalendarIcs,
   loadLanguage,
-  loadRsvps,
   loadTheme,
-  loadWishes,
   saveLanguage,
-  saveRsvps,
   saveTheme,
-  saveWishes,
 } from './utils/storage';
 
 const WEDDING_SONG_SRC = '/assets/aistudio/wedding_song_a4353abe.mpeg';
@@ -29,8 +24,6 @@ const WEDDING_SONG_SRC = '/assets/aistudio/wedding_song_a4353abe.mpeg';
 export default function App() {
   const [lang, setLang] = useState<Language>(() => loadLanguage());
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
-  const [rsvps, setRsvps] = useState<RsvpEntry[]>(() => loadRsvps());
-  const [wishes, setWishes] = useState<GuestWish[]>(() => loadWishes());
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [isPortraitOpen, setIsPortraitOpen] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
@@ -85,6 +78,11 @@ export default function App() {
     toastTimerRef.current = window.setTimeout(() => setToast(null), 3400);
   }, []);
 
+  const handleSaveCalendar = useCallback(() => {
+    downloadWeddingCalendarIcs();
+    notify(content.events.calendarDownloaded, 'success');
+  }, [content.events.calendarDownloaded, notify]);
+
   const clearFadeTimer = () => {
     if (fadeTimerRef.current !== null) {
       window.clearInterval(fadeTimerRef.current);
@@ -101,7 +99,6 @@ export default function App() {
       await audio.play();
       setIsMusicPlaying(true);
 
-      // Gentle fade-in to target volume
       const target = volume;
       fadeTimerRef.current = window.setInterval(() => {
         if (!audioRef.current) {
@@ -183,46 +180,6 @@ export default function App() {
     });
   }, []);
 
-  const handleAddRsvp = useCallback((entry: RsvpEntry) => {
-    setRsvps((prev) => {
-      const next = [entry, ...prev];
-      saveRsvps(next);
-      return next;
-    });
-  }, []);
-
-  const handleRemoveRsvp = useCallback(
-    (id: string) => {
-      setRsvps((prev) => {
-        const next = prev.filter((item) => item.id !== id);
-        saveRsvps(next);
-        return next;
-      });
-      notify(content.rsvp.removedToast, 'success');
-    },
-    [content.rsvp.removedToast, notify]
-  );
-
-  const handleAddWish = useCallback((wish: GuestWish) => {
-    setWishes((prev) => {
-      const next = [wish, ...prev];
-      saveWishes(next);
-      return next;
-    });
-  }, []);
-
-  const handleRemoveWish = useCallback(
-    (id: string) => {
-      setWishes((prev) => {
-        const next = prev.filter((item) => item.id !== id);
-        saveWishes(next);
-        return next;
-      });
-      notify(content.guestbook.removedToast, 'success');
-    },
-    [content.guestbook.removedToast, notify]
-  );
-
   return (
     <div className={lang === 'mr' ? 'lang-mr min-h-screen bg-ivory text-ink' : 'min-h-screen bg-ivory text-ink'}>
       {/* Uploaded Marathi wedding song audio element */}
@@ -251,6 +208,7 @@ export default function App() {
           isMusicPlaying={isMusicPlaying}
           onToggleMusic={handleToggleMusic}
           onPortraitClick={() => setIsPortraitOpen(true)}
+          onSaveCalendar={handleSaveCalendar}
         />
 
         {/* 2. Save the Date — Scratch-to-Reveal */}
@@ -259,29 +217,11 @@ export default function App() {
         {/* 3. Shubh Muhurat Countdown */}
         <CountdownSection content={content} />
 
-        {/* 4. Celebration Schedule (Haldi & Wedding Muhurat) */}
-        <EventsSection content={content} />
+        {/* 4. Celebration Schedule (Haldi, Wedding Muhurat & Pooja) */}
+        <EventsSection content={content} onNotify={notify} />
 
         {/* 5. Wedding Venue (Swapnapurti Resort, Karjat West) */}
         <VenueSection lang={lang} content={content} onNotify={notify} />
-
-        {/* 6. RSVP */}
-        <RsvpSection
-          content={content}
-          rsvps={rsvps}
-          onAddRsvp={handleAddRsvp}
-          onRemoveRsvp={handleRemoveRsvp}
-          onNotify={notify}
-        />
-
-        {/* 7. Guest Book */}
-        <GuestbookSection
-          content={content}
-          wishes={wishes}
-          onAddWish={handleAddWish}
-          onRemoveWish={handleRemoveWish}
-          onNotify={notify}
-        />
       </main>
 
       <footer className="relative z-20 border-t border-hairline bg-ivory-soft/75 py-12 text-center">

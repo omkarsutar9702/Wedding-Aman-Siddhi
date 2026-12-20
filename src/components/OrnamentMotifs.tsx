@@ -73,8 +73,8 @@ export function HairlineFlourish({ className = 'w-full max-w-xs mx-auto text-gol
   );
 }
 
-/** Small minimal emblem for reserved wedding gallery frames. */
-export function CeremonyMotif({ motif, className = 'w-11 h-11 text-maroon-ink/75' }: { motif: 'haldi' | 'saptapadi' | 'blessings'; className?: string }) {
+/** Small minimal emblem for ceremony cards. */
+export function CeremonyMotif({ motif, className = 'w-11 h-11 text-maroon-ink/75' }: { motif: 'haldi' | 'saptapadi' | 'pooja' | 'blessings'; className?: string }) {
   if (motif === 'haldi') {
     return (
       <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
@@ -90,6 +90,22 @@ export function CeremonyMotif({ motif, className = 'w-11 h-11 text-maroon-ink/75
         <path d="M12 31H36C34 38 29.5 41 24 41C18.5 41 14 38 12 31Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
         <path d="M24 10C20 15.5 18.5 19.5 18.5 23C18.5 26 21 28.5 24 28.5C27 28.5 29.5 26 29.5 23C29.5 19.5 28 15.5 24 10Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
         <path d="M24 18.5C22.2 21 21.8 23 21.8 24.4C21.8 25.8 22.8 26.8 24 26.8C25.2 26.8 26.2 25.8 26.2 24.4C26.2 23 25.8 21 24 18.5Z" fill="currentColor" opacity="0.2" />
+      </svg>
+    );
+  }
+  if (motif === 'pooja') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+        {/* Sacred kalash pot */}
+        <path d="M18 20H30C33.5 22.5 35 26.5 34 31.5C33.2 35.8 29.2 39 24 39C18.8 39 14.8 35.8 14 31.5C13 26.5 14.5 22.5 18 20Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+        {/* Neck & rim */}
+        <path d="M19 20L17.5 16.5H30.5L29 20" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+        {/* Leaves & coconut */}
+        <path d="M24 8C21.8 10.5 21.2 13 21.8 16.5H26.2C26.8 13 26.2 10.5 24 8Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+        <path d="M18.5 16.5C16.2 14.5 14 13.5 11.5 13.8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+        <path d="M29.5 16.5C31.8 14.5 34 13.5 36.5 13.8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+        {/* Sacred dot on kalash */}
+        <circle cx="24" cy="29" r="2.2" stroke="currentColor" strokeWidth="1.1" />
       </svg>
     );
   }

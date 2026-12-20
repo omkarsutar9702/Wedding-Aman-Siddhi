@@ -5,14 +5,28 @@ export const COUPLE_PORTRAIT_SRC = '/assets/aistudio/couple_phto_a31fc58c.jpeg';
 /** Wedding Muhurat: Tuesday, 2 February 2027, 11:54 AM IST */
 export const WEDDING_TARGET_ISO = '2027-02-02T11:54:00+05:30';
 
+export const VENUE_ADDRESS_COPY_EN =
+  'Swapnapurti Resort, Vanjar Wadi, Karjat (West), Maharashtra';
+export const VENUE_ADDRESS_COPY_MR =
+  'स्वप्नपुर्ती रीसॉर्ट, वंजार वाडी, कर्जत (पश्चिम), महाराष्ट्र';
+
+export const POOJA_ADDRESS_COPY_EN =
+  'Dattavila SRA Cooperative Housing Society, Flat No. 712, C Wing, Dr. S. S. Rao Road, Tawripada, Lalbaug, Mumbai – 400012';
+export const POOJA_ADDRESS_COPY_MR =
+  'दत्तविला एसआरए को-ऑपरेटिव्ह हाऊसिंग सोसायटी, फ्लॅट नं. ७१२, सी विंग, डॉ. एस. एस. राव रोड, तावडीपाडा, लालबाग, मुंबई – ४०००१२';
+
 export interface CeremonyDetail {
-  id: 'haldi' | 'wedding';
+  id: 'haldi' | 'wedding' | 'pooja';
   title: string;
   dayAndDate: string;
   time: string;
   tithi?: string;
+  venueLabel?: string;
   venueLine: string;
   note: string;
+  copyAddress?: string;
+  copyLabel?: string;
+  copiedToast?: string;
 }
 
 export interface LocalizedContent {
@@ -21,8 +35,7 @@ export interface LocalizedContent {
     date: string;
     celebration: string;
     venue: string;
-    wishes: string;
-    rsvp: string;
+    saveCalendar: string;
   };
   invocations: {
     left: string;
@@ -100,71 +113,12 @@ export interface LocalizedContent {
     calendarDownloaded: string;
     copyFailed: string;
   };
-  rsvp: {
-    sectionTitle: string;
-    sectionSubtitle: string;
-    previewNote: string;
-    nameLabel: string;
-    namePlaceholder: string;
-    contactLabel: string;
-    contactPlaceholder: string;
-    attendingLabel: string;
-    attendingYes: string;
-    attendingNo: string;
-    eventLabel: string;
-    eventHaldi: string;
-    eventWedding: string;
-    eventBoth: string;
-    guestsLabel: string;
-    notesLabel: string;
-    notesPlaceholder: string;
-    submitBtn: string;
-    validationName: string;
-    savedToast: string;
-    removedToast: string;
-    summaryTitle: string;
-    totalResponsesLabel: string;
-    attendingGuestsLabel: string;
-    regretsLabel: string;
-    emptyState: string;
-    removeBtn: string;
-    guestUnitSingular: string;
-    guestUnitPlural: string;
-    eventBadges: {
-      haldi: string;
-      wedding: string;
-      both: string;
-    };
-  };
-  guestbook: {
-    sectionTitle: string;
-    sectionSubtitle: string;
-    nameLabel: string;
-    namePlaceholder: string;
-    relationLabel: string;
-    relationPlaceholder: string;
-    messageLabel: string;
-    messagePlaceholder: string;
-    submitBtn: string;
-    validationName: string;
-    validationMessage: string;
-    savedToast: string;
-    removedToast: string;
-    emptyState: string;
-    removeBtn: string;
-    wishesCountLabel: string;
-  };
   footer: {
     line1: string;
     line2: string;
     backToTop: string;
   };
 }
-
-export const VENUE_ADDRESS_COPY_EN =
-  'Swapnapurti Resort, Vanjar Wadi, Karjat (West), Maharashtra';
-export const VENUE_ADDRESS_COPY_MR =
-  'स्वप्नपुर्ती रीसॉर्ट, वंजार वाडी, कर्जत (पश्चिम), महाराष्ट्र';
 
 export const CONTENT: Record<Language, LocalizedContent> = {
   en: {
@@ -173,8 +127,7 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       date: 'Date',
       celebration: 'Schedule',
       venue: 'Venue',
-      wishes: 'Wishes',
-      rsvp: 'RSVP',
+      saveCalendar: 'Save Date',
     },
     invocations: {
       left: 'Shri Khandoba Prasanna',
@@ -217,7 +170,7 @@ export const CONTENT: Record<Language, LocalizedContent> = {
         'We warmly invite you to grace this joyous occasion and bless Siddhi and Aman as they begin their new journey together.',
       dateSummary: '1–2 February 2027',
       venueSummary: 'Swapnapurti Resort, Karjat (West)',
-      primaryCta: 'Confirm Attendance',
+      primaryCta: 'Save to Calendar',
       secondaryCta: 'View Schedule',
       portraitCaption: 'Siddhi & Aman · 2 February 2027',
       portraitAlt: 'Portrait of Siddhi in a crimson saree and Aman in an ivory embroidered sherwani',
@@ -243,7 +196,7 @@ export const CONTENT: Record<Language, LocalizedContent> = {
     },
     events: {
       sectionTitle: 'Celebration Schedule',
-      sectionSubtitle: 'Two warm days of turmeric blessings and timeless rituals in Karjat.',
+      sectionSubtitle: 'Haldi, the Wedding Muhurat, and Pooja blessings across our joyous celebration.',
       ceremonies: [
         {
           id: 'haldi',
@@ -262,6 +215,18 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           venueLine: 'Swapnapurti Resort, Vanjar Wadi, Karjat (West)',
           note: 'The sacred marriage ceremony at the auspicious hour, followed by lunch and blessings.',
         },
+        {
+          id: 'pooja',
+          title: 'Pooja',
+          dayAndDate: 'Thursday, 4 February 2027',
+          time: '3:00 PM IST',
+          venueLabel: 'Residential Address:',
+          venueLine: POOJA_ADDRESS_COPY_EN + '.',
+          note: 'Please join us for the auspicious Pooja and blessings.',
+          copyAddress: POOJA_ADDRESS_COPY_EN,
+          copyLabel: 'Copy Address',
+          copiedToast: 'Pooja address copied to clipboard.',
+        },
       ],
       venueTitle: 'Wedding Venue',
       venueSubtitle: 'We look forward to welcoming you in the peaceful hills of Karjat.',
@@ -270,62 +235,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       copyVenue: 'Copy Venue Address',
       addToCalendar: 'Save to Calendar',
       venueCopied: 'Venue address copied to clipboard.',
-      calendarDownloaded: 'Calendar invite downloaded for Haldi & Wedding.',
+      calendarDownloaded: 'Calendar invite downloaded for Haldi, Wedding & Pooja.',
       copyFailed: 'Could not copy automatically—please select the address text.',
-    },
-    rsvp: {
-      sectionTitle: 'RSVP',
-      sectionSubtitle: 'Kindly let us know if you will be joining us in Karjat.',
-      previewNote: 'Entries are saved privately in this browser for previewing.',
-      nameLabel: 'Full Name',
-      namePlaceholder: 'Your name',
-      contactLabel: 'Phone or Email (Optional)',
-      contactPlaceholder: '+91 or email address',
-      attendingLabel: 'Will you attend?',
-      attendingYes: 'Joyfully Attending',
-      attendingNo: 'Sending Blessings',
-      eventLabel: 'Events Attending',
-      eventHaldi: 'Haldi Only',
-      eventWedding: 'Wedding Only',
-      eventBoth: 'Haldi & Wedding',
-      guestsLabel: 'Number of Guests',
-      notesLabel: 'Notes or Dietary Wishes (Optional)',
-      notesPlaceholder: 'Arrival time, travel notes, or meal preferences',
-      submitBtn: 'Submit RSVP',
-      validationName: 'Please enter your name before submitting.',
-      savedToast: 'Thank you—your RSVP has been recorded.',
-      removedToast: 'RSVP entry removed.',
-      summaryTitle: 'Saved Responses',
-      totalResponsesLabel: 'Responses',
-      attendingGuestsLabel: 'Guests Attending',
-      regretsLabel: 'Unable to Join',
-      emptyState: 'No RSVPs recorded yet. Submit the form to preview how responses appear here.',
-      removeBtn: 'Remove',
-      guestUnitSingular: 'guest',
-      guestUnitPlural: 'guests',
-      eventBadges: {
-        haldi: 'Haldi',
-        wedding: 'Wedding',
-        both: 'Haldi & Wedding',
-      },
-    },
-    guestbook: {
-      sectionTitle: 'Guest Book',
-      sectionSubtitle: 'Leave a warm blessing, memory, or good wish for Siddhi and Aman.',
-      nameLabel: 'Your Name',
-      namePlaceholder: 'Enter your name',
-      relationLabel: 'Relation (Optional)',
-      relationPlaceholder: 'e.g., Friend, Relative',
-      messageLabel: 'Your Blessing',
-      messagePlaceholder: 'Write a heartfelt wish for Siddhi and Aman…',
-      submitBtn: 'Post Blessing',
-      validationName: 'Please share your name.',
-      validationMessage: 'Please write a short blessing or message.',
-      savedToast: 'Thank you—your blessing has been added to the guest book.',
-      removedToast: 'Blessing removed.',
-      emptyState: 'Be the first to leave a blessing for Siddhi and Aman.',
-      removeBtn: 'Remove',
-      wishesCountLabel: 'Blessings',
     },
     footer: {
       line1: 'Siddhi & Aman · 1–2 February 2027 · Swapnapurti Resort, Karjat (West)',
@@ -339,8 +250,7 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       date: 'शुभतारीख',
       celebration: 'कार्यक्रम',
       venue: 'विवाहस्थळ',
-      wishes: 'शुभाशीर्वाद',
-      rsvp: 'निमंत्रण प्रतिसाद',
+      saveCalendar: 'जतन करा',
     },
     invocations: {
       left: '।। श्री खंडोबा प्रसन्न ।।',
@@ -381,7 +291,7 @@ export const CONTENT: Record<Language, LocalizedContent> = {
         'तरी आपण या मंगल समयी उपस्थित राहून सिध्दी आणि अमन यांना शुभाशीर्वाद द्यावे ही नम्र विनंती.',
       dateSummary: '०१–०२ फेब्रुवारी २०२७',
       venueSummary: 'स्वप्नपुर्ती रीसॉर्ट, कर्जत (पश्चिम)',
-      primaryCta: 'उपस्थिती कळवा',
+      primaryCta: 'कॅलेंडरमध्ये जतन करा',
       secondaryCta: 'कार्यक्रम पहा',
       portraitCaption: 'सिध्दी आणि अमन · ०२ फेब्रुवारी २०२७',
       portraitAlt: 'लाल साडीतील सिध्दी आणि क्रीम शेरवानीतील अमन यांचे छायाचित्र',
@@ -407,7 +317,7 @@ export const CONTENT: Record<Language, LocalizedContent> = {
     },
     events: {
       sectionTitle: 'कार्यक्रम तपशील',
-      sectionSubtitle: 'हळद व शुभविवाहाच्या मंगल सोहळ्याची वेळ आणि ठिकाण.',
+      sectionSubtitle: 'हळद, शुभविवाह मुहूर्त आणि पूजेची वेळ व ठिकाण.',
       ceremonies: [
         {
           id: 'haldi',
@@ -426,6 +336,18 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           venueLine: 'स्वप्नपुर्ती रीसॉर्ट, वंजार वाडी, कर्जत (पश्चिम)',
           note: 'शुभमुहूर्तावर अक्षता व सप्तपदी, आणि त्यानंतर स्नेहभोजन व शुभाशीर्वाद.',
         },
+        {
+          id: 'pooja',
+          title: 'पूजा',
+          dayAndDate: 'गुरुवार दिनांक ०४ फेब्रुवारी २०२७',
+          time: 'दुपारी ०३ वा.',
+          venueLabel: 'निवासस्थान पत्ता:',
+          venueLine: POOJA_ADDRESS_COPY_MR + '.',
+          note: 'शुभ पूजा आणि आशीर्वादासाठी कृपया उपस्थित राहावे.',
+          copyAddress: POOJA_ADDRESS_COPY_MR,
+          copyLabel: 'पत्ता कॉपी करा',
+          copiedToast: 'पूजेचा पत्ता कॉपी झाला.',
+        },
       ],
       venueTitle: 'विवाह स्थळ',
       venueSubtitle: 'कर्जतच्या निसर्गरम्य परिसरात आपले मनःपूर्वक स्वागत आहे.',
@@ -434,62 +356,8 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       copyVenue: 'विवाहस्थळाचा पत्ता कॉपी करा',
       addToCalendar: 'कॅलेंडरमध्ये जतन करा',
       venueCopied: 'विवाहस्थळाचा पत्ता कॉपी झाला.',
-      calendarDownloaded: 'हळद व विवाहाचे कॅलेंडर निमंत्रण डाउनलोड झाले.',
+      calendarDownloaded: 'हळद, विवाह आणि पूजेचे कॅलेंडर निमंत्रण डाउनलोड झाले.',
       copyFailed: 'पत्ता आपोआप कॉपी झाला नाही — कृपया निवडून कॉपी करा.',
-    },
-    rsvp: {
-      sectionTitle: 'निमंत्रण प्रतिसाद (RSVP)',
-      sectionSubtitle: 'कृपया सोहळ्यास उपस्थित राहणार आहात का ते कळवा.',
-      previewNote: 'पूर्वावलोकनासाठी नोंदी केवळ या ब्राउझरमध्ये जतन होतात.',
-      nameLabel: 'पूर्ण नाव',
-      namePlaceholder: 'आपले नाव',
-      contactLabel: 'फोन किंवा ईमेल (ऐच्छिक)',
-      contactPlaceholder: '+९१ किंवा ईमेल पत्ता',
-      attendingLabel: 'आपली उपस्थिती',
-      attendingYes: 'आनंदाने उपस्थित राहू',
-      attendingNo: 'शुभाशीर्वाद पाठवत आहोत',
-      eventLabel: 'कोणत्या कार्यक्रमास उपस्थित राहणार?',
-      eventHaldi: 'फक्त हळद',
-      eventWedding: 'फक्त विवाह',
-      eventBoth: 'हळद आणि विवाह दोन्ही',
-      guestsLabel: 'एकूण सदस्य संख्या',
-      notesLabel: 'इतर सूचना किंवा अभिप्राय (ऐच्छिक)',
-      notesPlaceholder: 'येण्याची वेळ किंवा भोजनासंबंधी नोंद',
-      submitBtn: 'प्रतिसाद नोंदवा',
-      validationName: 'कृपया आपले नाव लिहा.',
-      savedToast: 'धन्यवाद — आपला प्रतिसाद नोंदवला गेला.',
-      removedToast: 'प्रतिसाद नोंद काढली गेली.',
-      summaryTitle: 'नोंदवलेले प्रतिसाद',
-      totalResponsesLabel: 'प्रतिसाद',
-      attendingGuestsLabel: 'उपस्थित पाहुणे',
-      regretsLabel: 'अनुपस्थित',
-      emptyState: 'अद्याप कोणताही प्रतिसाद नोंदवलेला नाही.',
-      removeBtn: 'काढा',
-      guestUnitSingular: 'सदस्य',
-      guestUnitPlural: 'सदस्य',
-      eventBadges: {
-        haldi: 'हळद',
-        wedding: 'विवाह',
-        both: 'हळद व विवाह',
-      },
-    },
-    guestbook: {
-      sectionTitle: 'शुभाशीर्वाद पुस्तिका',
-      sectionSubtitle: 'सिध्दी आणि अमन यांच्या नवीन जीवनप्रवासासाठी शुभेच्छा लिहा.',
-      nameLabel: 'आपले नाव',
-      namePlaceholder: 'आपले नाव लिहा',
-      relationLabel: 'ओळख (ऐच्छिक)',
-      relationPlaceholder: 'उदा. मित्र, नातेवाईक',
-      messageLabel: 'आपला शुभाशीर्वाद',
-      messagePlaceholder: 'सिध्दी आणि अमन यांच्यासाठी शुभेच्छा लिहा…',
-      submitBtn: 'शुभेच्छा पाठवा',
-      validationName: 'कृपया आपले नाव लिहा.',
-      validationMessage: 'कृपया शुभेच्छांचा संदेश लिहा.',
-      savedToast: 'धन्यवाद — आपला शुभाशीर्वाद जतन झाला.',
-      removedToast: 'शुभेच्छा संदेश काढला गेला.',
-      emptyState: 'सिध्दी आणि अमन यांच्यासाठी पहिला शुभाशीर्वाद आपण लिहा.',
-      removeBtn: 'काढा',
-      wishesCountLabel: 'शुभेच्छा',
     },
     footer: {
       line1: 'सिध्दी आणि अमन · ०१–०२ फेब्रुवारी २०२७ · स्वप्नपुर्ती रीसॉर्ट, कर्जत (पश्चिम)',

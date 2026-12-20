@@ -1,11 +1,9 @@
-import type { GuestWish, Language, RsvpEntry, ThemeMode } from '../types';
-import { VENUE_ADDRESS_COPY_EN } from '../data/content';
+import type { Language, ThemeMode } from '../types';
+import { POOJA_ADDRESS_COPY_EN, VENUE_ADDRESS_COPY_EN } from '../data/content';
 
 const STORAGE_KEYS = {
   lang: 'siddhi_aman_lang_v1',
   theme: 'siddhi_aman_theme_v1',
-  rsvps: 'siddhi_aman_rsvps_v1',
-  wishes: 'siddhi_aman_wishes_v1',
 } as const;
 
 function safeRead<T>(key: string, fallback: T): T {
@@ -45,30 +43,12 @@ export function saveTheme(theme: ThemeMode): void {
   safeWrite(STORAGE_KEYS.theme, theme);
 }
 
-export function loadRsvps(): RsvpEntry[] {
-  const list = safeRead<RsvpEntry[]>(STORAGE_KEYS.rsvps, []);
-  return Array.isArray(list) ? list : [];
-}
-
-export function saveRsvps(entries: RsvpEntry[]): boolean {
-  return safeWrite(STORAGE_KEYS.rsvps, entries);
-}
-
-export function loadWishes(): GuestWish[] {
-  const list = safeRead<GuestWish[]>(STORAGE_KEYS.wishes, []);
-  return Array.isArray(list) ? list : [];
-}
-
-export function saveWishes(wishes: GuestWish[]): boolean {
-  return safeWrite(STORAGE_KEYS.wishes, wishes);
-}
-
 function escapeIcsText(value: string): string {
   return value.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 }
 
 /**
- * Generates and downloads an RFC 5545 .ics calendar file containing both Haldi and the Wedding Muhurat.
+ * Generates and downloads an RFC 5545 .ics calendar file containing Haldi, Wedding Muhurat, and Pooja.
  */
 export function downloadWeddingCalendarIcs(): void {
   const icsLines = [
@@ -96,6 +76,16 @@ export function downloadWeddingCalendarIcs(): void {
     'SUMMARY:Siddhi & Aman — Wedding Muhurat',
     `LOCATION:${escapeIcsText(VENUE_ADDRESS_COPY_EN)}`,
     'DESCRIPTION:Wedding Muhurat (Paush Krushna 11, Shake 1948) at 11:54 AM IST at Swapnapurti Resort, Vanjar Wadi, Karjat (West).',
+    'END:VEVENT',
+    'BEGIN:VEVENT',
+    'UID:siddhi-aman-pooja-2027@wedding',
+    'DTSTAMP:20261220T000000Z',
+    // 4 Feb 2027, 15:00–17:30 IST == 09:30–12:00 UTC
+    'DTSTART:20270204T093000Z',
+    'DTEND:20270204T120000Z',
+    'SUMMARY:Siddhi & Aman — Pooja',
+    `LOCATION:${escapeIcsText(POOJA_ADDRESS_COPY_EN)}`,
+    'DESCRIPTION:Pooja on Thursday, 4 February 2027 at 3:00 PM IST.',
     'END:VEVENT',
     'END:VCALENDAR',
   ];
