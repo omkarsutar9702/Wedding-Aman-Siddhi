@@ -10,11 +10,6 @@ export const VENUE_ADDRESS_COPY_EN =
 export const VENUE_ADDRESS_COPY_MR =
   'स्वप्नपुर्ती रीसॉर्ट, वंजार वाडी, कर्जत (पश्चिम), महाराष्ट्र';
 
-export const POOJA_ADDRESS_COPY_EN =
-  'Dattavila SRA Cooperative Housing Society, Flat No. 712, C Wing, Dr. S. S. Rao Road, Tawripada, Lalbaug, Mumbai – 400012';
-export const POOJA_ADDRESS_COPY_MR =
-  'दत्तविला एसआरए को-ऑपरेटिव्ह हाऊसिंग सोसायटी, फ्लॅट नं. ७१२, सी विंग, डॉ. एस. एस. राव रोड, तावडीपाडा, लालबाग, मुंबई – ४०००१२';
-
 export interface CeremonyDetail {
   id: 'haldi' | 'wedding' | 'pooja';
   title: string;
@@ -196,7 +191,7 @@ export const CONTENT: Record<Language, LocalizedContent> = {
     },
     events: {
       sectionTitle: 'Celebration Schedule',
-      sectionSubtitle: 'Haldi, the Wedding Muhurat, and Pooja blessings across our joyous celebration.',
+      sectionSubtitle: 'Two warm days of turmeric blessings and timeless rituals in Karjat.',
       ceremonies: [
         {
           id: 'haldi',
@@ -215,18 +210,6 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           venueLine: 'Swapnapurti Resort, Vanjar Wadi, Karjat (West)',
           note: 'The sacred marriage ceremony at the auspicious hour, followed by lunch and blessings.',
         },
-        {
-          id: 'pooja',
-          title: 'Pooja',
-          dayAndDate: 'Thursday, 4 February 2027',
-          time: '3:00 PM IST',
-          venueLabel: 'Residential Address:',
-          venueLine: POOJA_ADDRESS_COPY_EN + '.',
-          note: 'Please join us for the auspicious Pooja and blessings.',
-          copyAddress: POOJA_ADDRESS_COPY_EN,
-          copyLabel: 'Copy Address',
-          copiedToast: 'Pooja address copied to clipboard.',
-        },
       ],
       venueTitle: 'Wedding Venue',
       venueSubtitle: 'We look forward to welcoming you in the peaceful hills of Karjat.',
@@ -235,7 +218,7 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       copyVenue: 'Copy Venue Address',
       addToCalendar: 'Save to Calendar',
       venueCopied: 'Venue address copied to clipboard.',
-      calendarDownloaded: 'Calendar invite downloaded for Haldi, Wedding & Pooja.',
+      calendarDownloaded: 'Calendar invite downloaded for Haldi & Wedding.',
       copyFailed: 'Could not copy automatically—please select the address text.',
     },
     footer: {
@@ -317,7 +300,7 @@ export const CONTENT: Record<Language, LocalizedContent> = {
     },
     events: {
       sectionTitle: 'कार्यक्रम तपशील',
-      sectionSubtitle: 'हळद, शुभविवाह मुहूर्त आणि पूजेची वेळ व ठिकाण.',
+      sectionSubtitle: 'हळद व शुभविवाहाच्या मंगल सोहळ्याची वेळ आणि ठिकाण.',
       ceremonies: [
         {
           id: 'haldi',
@@ -336,18 +319,6 @@ export const CONTENT: Record<Language, LocalizedContent> = {
           venueLine: 'स्वप्नपुर्ती रीसॉर्ट, वंजार वाडी, कर्जत (पश्चिम)',
           note: 'शुभमुहूर्तावर अक्षता व सप्तपदी, आणि त्यानंतर स्नेहभोजन व शुभाशीर्वाद.',
         },
-        {
-          id: 'pooja',
-          title: 'पूजा',
-          dayAndDate: 'गुरुवार दिनांक ०४ फेब्रुवारी २०२७',
-          time: 'दुपारी ०३ वा.',
-          venueLabel: 'निवासस्थान पत्ता:',
-          venueLine: POOJA_ADDRESS_COPY_MR + '.',
-          note: 'शुभ पूजा आणि आशीर्वादासाठी कृपया उपस्थित राहावे.',
-          copyAddress: POOJA_ADDRESS_COPY_MR,
-          copyLabel: 'पत्ता कॉपी करा',
-          copiedToast: 'पूजेचा पत्ता कॉपी झाला.',
-        },
       ],
       venueTitle: 'विवाह स्थळ',
       venueSubtitle: 'कर्जतच्या निसर्गरम्य परिसरात आपले मनःपूर्वक स्वागत आहे.',
@@ -356,7 +327,7 @@ export const CONTENT: Record<Language, LocalizedContent> = {
       copyVenue: 'विवाहस्थळाचा पत्ता कॉपी करा',
       addToCalendar: 'कॅलेंडरमध्ये जतन करा',
       venueCopied: 'विवाहस्थळाचा पत्ता कॉपी झाला.',
-      calendarDownloaded: 'हळद, विवाह आणि पूजेचे कॅलेंडर निमंत्रण डाउनलोड झाले.',
+      calendarDownloaded: 'हळद व विवाहाचे कॅलेंडर निमंत्रण डाउनलोड झाले.',
       copyFailed: 'पत्ता आपोआप कॉपी झाला नाही — कृपया निवडून कॉपी करा.',
     },
     footer: {

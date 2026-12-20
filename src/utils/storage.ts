@@ -1,5 +1,5 @@
 import type { Language, ThemeMode } from '../types';
-import { POOJA_ADDRESS_COPY_EN, VENUE_ADDRESS_COPY_EN } from '../data/content';
+import { VENUE_ADDRESS_COPY_EN } from '../data/content';
 
 const STORAGE_KEYS = {
   lang: 'siddhi_aman_lang_v1',
@@ -76,16 +76,6 @@ export function downloadWeddingCalendarIcs(): void {
     'SUMMARY:Siddhi & Aman — Wedding Muhurat',
     `LOCATION:${escapeIcsText(VENUE_ADDRESS_COPY_EN)}`,
     'DESCRIPTION:Wedding Muhurat (Paush Krushna 11, Shake 1948) at 11:54 AM IST at Swapnapurti Resort, Vanjar Wadi, Karjat (West).',
-    'END:VEVENT',
-    'BEGIN:VEVENT',
-    'UID:siddhi-aman-pooja-2027@wedding',
-    'DTSTAMP:20261220T000000Z',
-    // 4 Feb 2027, 15:00–17:30 IST == 09:30–12:00 UTC
-    'DTSTART:20270204T093000Z',
-    'DTEND:20270204T120000Z',
-    'SUMMARY:Siddhi & Aman — Pooja',
-    `LOCATION:${escapeIcsText(POOJA_ADDRESS_COPY_EN)}`,
-    'DESCRIPTION:Pooja on Thursday, 4 February 2027 at 3:00 PM IST.',
     'END:VEVENT',
     'END:VCALENDAR',
   ];

@@ -23,7 +23,7 @@ export function EventsSection({ content, onNotify }: EventsSectionProps) {
       id="celebration"
       className="relative z-20 scroll-mt-16 border-t border-hairline bg-ivory-soft/75 py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+      <div className="mx-auto max-w-5xl px-4 sm:px-8">
         <RevealOnScroll className="mx-auto max-w-2xl text-center">
           <h2 className="font-display-switch text-3xl sm:text-5xl font-medium text-maroon-ink">
             {content.events.sectionTitle}
@@ -33,7 +33,7 @@ export function EventsSection({ content, onNotify }: EventsSectionProps) {
           </p>
         </RevealOnScroll>
 
-        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+        <div className="mt-12 grid gap-8 md:grid-cols-2 md:gap-10">
           {content.events.ceremonies.map((ceremony, idx) => (
             <RevealOnScroll key={ceremony.id} delayMs={idx * 100}>
               <article className="flex h-full flex-col rounded-xl border border-hairline bg-ivory p-7 sm:p-8 transition-transform duration-200 hover:-translate-y-0.5">
